@@ -412,7 +412,7 @@ function stopBeat(){if(SEQ.iv)clearInterval(SEQ.iv);SEQ.iv=null;SEQ.cb=null;}
 async function askMic(){
   if(S.hp==null){S.sheet='hp';S.afterHp='mic';renderSheet();return;}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){S.micState='blocked';S.micErr='nosupport';S.sheet='mic';renderSheet();render();return;}
-  try{try{S.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
+  try{try{S.mic=await navigator.mediaDevices.getUserMedia({audio:S.hp===false?{echoCancellation:true,noiseSuppression:true}:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});}
       catch(e1){if(e1&&e1.name==='NotAllowedError')throw e1;S.mic=await navigator.mediaDevices.getUserMedia({audio:true});}
     S.micState='on';S.micErr=null;toast(S.hp?'Микрофон включён: чистый голос без шумодава':'Микрофон включён. Без наушников бит попадёт в запись — лучше надень их');}
   catch(e){S.micState='blocked';S.micErr=(e&&e.name)||'error';S.sheet='mic';renderSheet();}
