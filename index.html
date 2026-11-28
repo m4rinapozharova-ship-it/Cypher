@@ -433,7 +433,7 @@ async function mixTake(url,beat,bars=8){
       const src=off.createBufferSource();src.buffer=vb;const hp=off.createBiquadFilter();hp.type='highpass';hp.frequency.value=90;
       const cp=off.createDynamicsCompressor();cp.threshold.value=-22;cp.ratio.value=4;cp.knee.value=6;cp.attack.value=.005;cp.release.value=.15;
       const g=off.createGain();g.gain.value=1.5;const dl=off.createDelay();dl.delayTime.value=.085;const fb=off.createGain();fb.gain.value=.16;
-      src.connect(hp).connect(cp).connect(g).connect(off.destination);g.connect(dl).connect(fb).connect(off.destination);
+      src.connect(hp).connect(cp).connect(g).connect(off.destination);
       const when=bl-latS();if(when>=0)src.start(when);else src.start(0,-when);}
     finally{[ctx,master,noise]=sv;}
     return wavURL(await off.startRendering());}catch(e){return null;}}
